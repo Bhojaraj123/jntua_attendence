@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set title = "Create User" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-user-plus"></i> Create User</h2>
+
+<div class="card shadow-sm p-4">
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" placeholder="user@jntua.ac.in" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Role</label>
+        <select name="role" class="form-select" required>
+          <option value="principal">Principal</option>
+          <option value="hod">HOD</option>
+          <option value="teacher">Teacher</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Branch (for Teacher)</label>
+        <select name="branch_id" class="form-select">
+          <option value="">-- Not applicable / Select --</option>
+          {% for b in branches %}
+            <option value="{{ b.id }}">{{ b.code }} - {{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-4">Create User</button>
+  </form>
+</div>
+{% endblock %}

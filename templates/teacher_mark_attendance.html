@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set title = "Mark Attendance" %}
+{% block content %}
+
+<h2 class="mb-3">
+  <i class="fa-solid fa-clipboard-check"></i>
+  Mark Attendance - {{ subject.code }} - {{ subject.name }}
+</h2>
+
+<div class="card shadow-sm p-4">
+  <form method="post">
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" value="{{ date|default('') }}" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Mode</label>
+        <select name="mode" class="form-select">
+          {% for k, v in modes.items() %}
+            <option value="{{ k }}">{{ k }} - {{ v }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Topics Covered</label>
+        <input type="text" name="topics_covered" class="form-control" placeholder="Enter topics covered in this class">
+      </div>
+    </div>
+
+    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Present</th>
+            <th>Roll No</th>
+            <th>Name</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for s in students %}
+          <tr>
+            <td><input type="checkbox" name="present_{{ s.id }}" checked></td>
+            <td><b>{{ s.roll_no }}</b></td>
+            <td>{{ s.user.name }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">
+      <i class="fa-solid fa-floppy-disk"></i> Save Attendance
+    </button>
+  </form>
+</div>
+
+{% endblock %}

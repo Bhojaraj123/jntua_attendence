@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% set title = "Principal Dashboard" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-user-tie"></i> Principal Dashboard</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Total Sessions</h6>
+      <h3>{{ total_sessions }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Attendance Records</h6>
+      <h3>{{ total_records }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Students</h6>
+      <h3>{{ total_students }}</h3>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="dashboard-card">
+      <h6>Overall Attendance</h6>
+      <h3>{{ percentage }}%</h3>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm p-3">
+  <h5>Branch-wise Attendance</h5>
+  <canvas id="branchChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const branchLabels = {{ branch_labels | tojson }};
+  const branchPercents = {{ branch_percents | tojson }};
+
+  new Chart(document.getElementById("branchChart"), {
+    type: "bar",
+    data: {
+      labels: branchLabels,
+      datasets: [{
+        label: "Attendance %",
+        data: branchPercents
+      }]
+    },
+    options: {
+      scales: { y: { beginAtZero: true, max: 100 } }
+    }
+  });
+</script>
+
+{% endblock %}

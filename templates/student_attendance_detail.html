@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set title = "Subject Attendance Detail" %}
+{% block content %}
+
+<h2 class="mb-3">
+  <i class="fa-solid fa-book-open"></i>
+  {{ subject.code }} - {{ subject.name }}
+</h2>
+
+<div class="card shadow-sm p-3">
+  <table class="table table-bordered table-striped align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Topics Covered</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in details %}
+      <tr>
+        <td>{{ d.date.strftime('%Y-%m-%d') }}</td>
+        <td>
+          {% if d.status == 'P' %}
+            <span class="badge bg-success">Present</span>
+          {% elif d.status == 'A' %}
+            <span class="badge bg-danger">Absent</span>
+          {% else %}
+            <span class="badge bg-secondary">-</span>
+          {% endif %}
+        </td>
+        <td>{{ d.topics }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

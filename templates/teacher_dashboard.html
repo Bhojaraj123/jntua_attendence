@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set title = "Teacher Dashboard" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-chalkboard-user"></i> Teacher Dashboard</h2>
+
+<div class="card shadow-sm p-3 mb-4">
+  <h5>Your Subjects</h5>
+  <ul class="list-group mt-2">
+    {% for a in assignments %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <b>{{ a.subject.code }}</b> - {{ a.subject.name }}<br>
+          <small class="text-muted">
+            {{ a.subject.regulation.code }}, {{ a.subject.branch.code }}, Year {{ a.subject.year }}, {{ a.subject.semester.name }}
+          </small>
+        </div>
+        <div class="btn-group">
+          <a href="{{ url_for('teacher_mark_attendance', subject_id=a.subject.id) }}" class="btn btn-sm btn-primary">
+            Mark Attendance
+          </a>
+          <a href="{{ url_for('teacher_export_subject', subject_id=a.subject.id) }}" class="btn btn-sm btn-outline-secondary">
+            Export Excel
+          </a>
+        </div>
+      </li>
+    {% else %}
+      <li class="list-group-item text-muted">No subjects assigned yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="card shadow-sm p-3">
+  <h5>Subject-wise Attendance %</h5>
+  <canvas id="teacherChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const tLabels = {{ labels | tojson }};
+const tPercents = {{ percents | tojson }};
+
+new Chart(document.getElementById("teacherChart"), {
+  type: "bar",
+  data: {
+    labels: tLabels,
+    datasets: [{
+      label: "Attendance %",
+      data: tPercents
+    }]
+  },
+  options: {
+    scales: { y: { beginAtZero: true, max: 100 } }
+  }
+});
+</script>
+
+{% endblock %}

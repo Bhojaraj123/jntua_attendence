@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set title = "Manage Semesters" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-calendar-days"></i> Manage Semesters</h2>
+
+<div class="card shadow-sm p-3">
+  <table class="table table-bordered table-striped align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Semester</th>
+        <th>Year</th>
+        <th>No.</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Locked</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for s in sems %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.year }}</td>
+        <td>{{ s.number }}</td>
+        <td>
+          <form method="post" class="d-flex gap-2">
+            <input type="hidden" name="semester_id" value="{{ s.id }}">
+            <input type="date" name="start_date" class="form-control" value="{{ s.start_date if s.start_date }}">
+        </td>
+        <td>
+            <input type="date" name="end_date" class="form-control" value="{{ s.end_date if s.end_date }}">
+        </td>
+        <td>
+          <span class="badge {{ 'bg-success' if s.is_locked else 'bg-secondary' }}">
+            {{ 'Locked' if s.is_locked else 'Open' }}
+          </span>
+        </td>
+        <td>
+            <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+          </form>
+          <a href="{{ url_for('admin_semester_lock', semester_id=s.id) }}" class="btn btn-sm btn-outline-warning">
+            {{ 'Unlock' if s.is_locked else 'Lock' }}
+          </a>
+          <a href="{{ url_for('admin_evaluate_semester', semester_id=s.id) }}" class="btn btn-sm btn-outline-success">
+            Evaluate
+          </a>
+          <a href="{{ url_for('admin_view_semester_results', semester_id=s.id) }}" class="btn btn-sm btn-outline-info">
+            Results
+          </a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

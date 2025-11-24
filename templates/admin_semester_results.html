@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% set title = "Semester Results" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-list-check"></i> Semester Results - {{ sem.name }}</h2>
+
+<a href="{{ url_for('admin_apply_promotion', semester_id=sem.id) }}" class="btn btn-success mb-3">
+  <i class="fa-solid fa-arrow-up"></i> Apply Promotion
+</a>
+
+<div class="card shadow-sm p-3">
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>%</th>
+        <th>Status</th>
+        <th>Approved</th>
+        <th>Applied</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r.student.roll_no }}</td>
+        <td>{{ r.student.user.name }}</td>
+        <td>{{ r.percentage }}%</td>
+        <td>{{ r.status }}</td>
+        <td>{{ 'Yes' if r.approved else 'No' }}</td>
+        <td>{{ 'Yes' if r.applied else 'No' }}</td>
+        <td>
+          {% if r.status == 'condonation' and not r.approved %}
+            <a href="{{ url_for('admin_approve_condonation', result_id=r.id) }}" class="btn btn-sm btn-primary">
+              Approve Condonation
+            </a>
+          {% else %}
+            -
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="text-muted text-center">No results yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

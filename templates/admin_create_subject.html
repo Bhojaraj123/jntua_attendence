@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% set title = "Create Subject" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-book"></i> Create Subject</h2>
+
+<div class="card shadow-sm p-4">
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Subject Code</label>
+        <input type="text" name="code" class="form-control" placeholder="20A05201" required>
+      </div>
+
+      <div class="col-md-8">
+        <label class="form-label">Subject Name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Branch</label>
+        <select name="branch_id" class="form-select">
+          {% for b in branches %}
+            <option value="{{ b.id }}">{{ b.code }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Regulation</label>
+        <select name="regulation_id" class="form-select">
+          {% for r in regs %}
+            <option value="{{ r.id }}">{{ r.code }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Year</label>
+        <input type="number" name="year" min="1" max="4" class="form-control" required>
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Semester</label>
+        <select name="semester_id" class="form-select">
+          {% for s in sems %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-warning mt-4">Create Subject</button>
+  </form>
+</div>
+
+{% endblock %}

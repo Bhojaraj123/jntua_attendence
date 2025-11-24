@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% set title = "Create Student" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-user-graduate"></i> Create Student</h2>
+
+<div class="card shadow-sm p-4">
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Roll Number</label>
+        <input type="text" name="roll_no" class="form-control" placeholder="20191A0501" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Name</label>
+        <input type="text" name="name" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Gender</label>
+        <select name="gender" class="form-select">
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Branch</label>
+        <select name="branch_id" class="form-select">
+          {% for b in branches %}
+            <option value="{{ b.id }}">{{ b.code }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Regulation</label>
+        <select name="regulation_id" class="form-select">
+          {% for r in regs %}
+            <option value="{{ r.id }}">{{ r.code }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Current Year</label>
+        <input type="number" name="current_year" min="1" max="4" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Semester</label>
+        <select name="semester_id" class="form-select">
+          {% for s in sems %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-4">Create Student</button>
+  </form>
+</div>
+
+{% endblock %}

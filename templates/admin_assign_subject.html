@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set title = "Assign Subject" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-link"></i> Assign Subject to Teacher</h2>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm p-3">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Teacher</label>
+          <select name="teacher_id" class="form-select" required>
+            {% for t in teachers %}
+              <option value="{{ t.id }}">{{ t.user.name }} ({{ t.branch.code }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Subject</label>
+          <select name="subject_id" class="form-select" required>
+            {% for s in subjects %}
+              <option value="{{ s.id }}">
+                {{ s.code }} - {{ s.name }} ({{ s.branch.code }}, {{ s.regulation.code }}, Y{{ s.year }}, {{ s.semester.name }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Assign Subject</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm p-3">
+      <h5>Existing Assignments</h5>
+      <ul class="list-group mt-2" style="max-height: 300px; overflow-y: auto;">
+        {% for a in assignments %}
+        <li class="list-group-item">
+          <b>{{ a.teacher.user.name }}</b> → {{ a.subject.code }} - {{ a.subject.name }}
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted">No assignments yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

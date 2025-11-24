@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set title = "HOD Dashboard" %}
+{% block content %}
+
+<h2 class="mb-3"><i class="fa-solid fa-user-tie"></i> HOD Dashboard</h2>
+
+<div class="card shadow-sm p-3">
+  <h5>Branches (demo)</h5>
+  <ul class="list-group mt-2">
+    {% for b in branches %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span><b>{{ b.code }}</b> - {{ b.name }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}
